@@ -277,7 +277,7 @@ linear-gradient(180deg,var(--wall) 0 76%,#C9B9A8 76% 77.2%,var(--wain) 77.2% 100
 .cmp .aft{clip-path:inset(0 0 0 var(--p))}
 .cmp .ln{position:absolute;top:0;bottom:0;left:var(--p);width:3px;margin-left:-1.5px;background:var(--paper);pointer-events:none}
 .cmp .ln::after{content:"‹ ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:var(--paper);color:var(--body);display:grid;place-items:center;font:600 18px "DM Sans",sans-serif;box-shadow:0 4px 12px rgba(0,0,0,.18)}
-.cmp .tg{position:absolute;top:14px}
+.cmp .tg{position:absolute;top:14px;transition:opacity .15s linear;pointer-events:none}
 .cmp .tg.l{left:14px}.cmp .tg.r{right:14px}
 .cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
 .cmp input:focus-visible+.ln{background:var(--rose)}
@@ -685,7 +685,7 @@ video.lv{display:block;width:100%;object-fit:cover;background:var(--dash)}
   }
 
   document.querySelectorAll('.flip').forEach(f=>{f.setAttribute('aria-pressed','false');f.addEventListener('click',()=>{const on=f.classList.toggle('on');f.setAttribute('aria-pressed',on)})});
-  const cr=document.getElementById('cmpR'),cm=document.getElementById('cmp');cr.addEventListener('input',()=>cm.style.setProperty('--p',cr.value+'%'));
+  const cr=document.getElementById('cmpR'),cm=document.getElementById('cmp'),tl=cm.querySelector('.tg.l'),tr=cm.querySelector('.tg.r');const tags=()=>{const W=cm.clientWidth,x=cr.value/100*W,cl=v=>Math.max(0,Math.min(1,v));const a0=tl.offsetLeft+16,a1=tl.offsetLeft+tl.offsetWidth+8;tl.style.opacity=cl((x-a0)/(a1-a0));const b0=tr.offsetLeft+tr.offsetWidth-16,b1=tr.offsetLeft-8;tr.style.opacity=cl((b0-x)/(b0-b1))};cr.addEventListener('input',()=>{cm.style.setProperty('--p',cr.value+'%');tags()});addEventListener('resize',tags);tags();
   const tbs=[...document.querySelectorAll('.tab')];
   const sel=t=>{tbs.forEach(b=>{const on=b===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);document.getElementById(b.getAttribute('aria-controls')).hidden=!on})};
   tbs.forEach((b,k)=>{b.addEventListener('click',()=>sel(b));b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=tbs[(k+(e.key==='ArrowRight'?1:tbs.length-1))%tbs.length];n.focus();sel(n)}})});
