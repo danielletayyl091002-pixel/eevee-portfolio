@@ -229,6 +229,10 @@ linear-gradient(180deg,var(--wall) 0 76%,#C9B9A8 76% 77.2%,var(--wain) 77.2% 100
 .bpic{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px}
 .bpic img{width:min(100%,300px);aspect-ratio:3/4.2}
 .bpic figcaption{font:italic 500 26px "Cormorant Garamond",Georgia,serif;color:var(--rose)}
+.bpic video{width:min(100%,300px);aspect-ratio:3/4.2;object-fit:cover}
+.bmore{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,32px);align-self:center}
+@media(min-width:861px){#bowl .bowl .menu{grid-row:1;grid-column:1}#bowl .bowl .chk{grid-row:1;grid-column:2}#bowl .bmore{grid-column:1;grid-row:2}#bowl .bstack>.bpic{grid-column:2;grid-row:2}}
+#bowl .bmore .bpic{grid-column:auto;grid-row:auto}
 @media(max-width:860px){.bowl{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="bowl">
@@ -243,6 +247,7 @@ linear-gradient(180deg,var(--wall) 0 76%,#C9B9A8 76% 77.2%,var(--wain) 77.2% 100
 <div class="dish"><span class="logo" style="background:#fff"><img src="mag.png" alt="MAG logo"></span><div><b>MAG supplements</b><span>Krill, prebiotic and joint support, on rotation</span></div><span class="pill pink sm">supplement</span></div>
 <div class="dish"><span class="logo" style="background:#fff"><img src="plaqueoff.png" alt="PlaqueOff logo"></span><div><b>PlaqueOff</b><span>A sprinkle every morning for her teeth</span></div><span class="pill pink sm">dental</span></div>
 </div>
+<div class="bmore rv"><figure class="bpic"><video class="arch lv" src="v-yellow.mp4" poster="v-yellow.jpg" muted loop playsinline preload="none" aria-label="Eevee working on a long-lasting chew"></video><figcaption>chew o'clock</figcaption></figure><figure class="bpic"><img class="arch" src="bowlpic.jpg" alt="A bowl of her fresh cooked topper with vegetables" loading="lazy" style="object-position:50% 60%"><figcaption>fresh topper day</figcaption></figure></div>
 <div class="bstack"><div class="card chk rv"><h3>How a food earns a spot</h3><ol>
 <li><div><b>Complete for growth</b><span>Meets AAFCO for growth or all life stages</span></div></li>
 <li><div><b>Published nutrients</b><span>Protein, fat, calcium, phosphorus and kcal shown</span></div></li>
