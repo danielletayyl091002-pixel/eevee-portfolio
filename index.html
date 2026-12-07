@@ -352,7 +352,7 @@ linear-gradient(180deg,var(--wall) 0 76%,#C9B9A8 76% 77.2%,var(--wain) 77.2% 100
 <div class="card num rv"><strong data-to="8.2" data-fmt="k">8.2K</strong><span class="pill cream sm">story views</span></div>
 <div class="card num rv"><strong data-to="687" data-fmt="int">687</strong><span class="pill cream sm">followers</span></div>
 </div>
-<div class="feat rv"><div class="phone fphone"><video id="nvid" src="v-nibbles.mp4" poster="v-nibbles.jpg" muted loop playsinline preload="none" aria-label="Eevee's Nibbles Fresh collab reel"></video><button class="snd" id="nsnd" type="button" aria-label="Turn sound on">sound off</button></div>
+<div class="feat rv"><div class="phone fphone"><video id="nvid" src="v-nibbles.mp4" poster="v-nibbles.jpg" muted loop playsinline preload="none" aria-label="Eevee's Nibbles Fresh collab reel"></video></div>
 <div class="ftxt"><span class="pill pink sm">featured collab</span><h3>Nibbles Fresh</h3><p>A gifted box of Daily Vitality duck: unboxed, taste-tested from the spoon, then licked clean. Posted as her own reel, no script.</p><p class="fnums"><b>369</b> plays<span>·</span><b>Dec 2026</b> gifted</p></div></div>
 <div class="reels card rv"><h3>Top reels</h3><div class="rl"><span class="rn">“The ball is 1/20th my size”</span><span class="rb"><i style="width:100.0%"></i></span><span class="rv2">1.5K</span></div><div class="rl"><span class="rn">First holiday haul</span><span class="rb"><i style="width:34.3%"></i></span><span class="rv2">514</span></div><div class="rl"><span class="rn">Nibbles unboxing</span><span class="rb"><i style="width:24.6%"></i></span><span class="rv2">369</span></div><p class="rlnote">plays, public counts</p></div>
 <p class="snote rv">Views up 100% on the previous 90 days. Figures from Instagram insights, 8 Sep to 6 Dec 2026.<small>Full insights shared with every brief</small></p>
@@ -553,8 +553,6 @@ video.lv{display:block;width:100%;object-fit:cover;background:var(--dash)}
 .pc video.lv{aspect-ratio:4/3;border-radius:3px}
 .feat{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin:28px 0}
 .fphone{max-width:300px}
-.snd{position:absolute;right:10px;bottom:10px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--strong);font:600 13px "DM Sans",sans-serif;cursor:pointer}
-.snd:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
 .ftxt h3{font:500 clamp(40px,4.4vw,60px)/1 "Cormorant Garamond",Georgia,serif;color:var(--ink);margin:14px 0 12px}
 .ftxt p{max-width:46ch;font-size:17px}
 .fnums{margin-top:16px;color:var(--strong)}
@@ -654,9 +652,7 @@ video.lv{display:block;width:100%;object-fit:cover;background:var(--dash)}
   });
 
   {const vs=[...document.querySelectorAll('video.lv,#nvid')];
-   if('IntersectionObserver' in window){const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!reduce){v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.35});vs.forEach(v=>vio.observe(v))}
-   const nv=document.getElementById('nvid'),ns=document.getElementById('nsnd');
-   if(nv&&ns)ns.addEventListener('click',()=>{nv.muted=!nv.muted;if(!nv.muted){nv.play().catch(()=>{})}ns.textContent=nv.muted?'sound off':'sound on';ns.setAttribute('aria-label',nv.muted?'Turn sound on':'Turn sound off')});}
+   if('IntersectionObserver' in window){const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!reduce){v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.35});vs.forEach(v=>vio.observe(v))}}
 
   const links=[...document.querySelectorAll('.nav a')];
   const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
