@@ -57,7 +57,7 @@ a{color:inherit}
 </style>
 <div class="bar" id="bar"></div>
 <nav class="nav" aria-label="Sections">
-<a href="#top" class="on home" aria-label="Top"><svg aria-hidden="true"><use href="#flw"/></svg></a><a href="#about">about</a><a href="#friends">friends</a><a href="#album">album</a><a href="#bowl">her bowl</a><a href="#content">content</a><a href="#stats">stats</a><a href="#collab">collab</a><a href="#contact" class="cta">say hi</a>
+<a href="#top" class="on home" aria-label="Top"><svg aria-hidden="true"><use href="#flw"/></svg></a><a href="#about">about</a><a href="#friends">friends</a><a href="#album">album</a><a href="#bowl">her bowl</a><a href="#content">content</a><a href="#stats">stats</a><a href="#collab">collab</a><a href="#contact" class="cta">say hi</a><button type="button" class="mbtn" id="mOpen" aria-haspopup="dialog" aria-controls="mmenu">menu</button>
 </nav>
 
 <style>
@@ -622,6 +622,33 @@ video.lv{display:block;width:100%;object-fit:cover;background:var(--dash)}
 .nav a.home.on{background:transparent}.nav a.home.on svg{fill:var(--rose)}
 .nav a.cta{background:var(--body);color:var(--paper);margin-left:6px}
 .nav a.cta.on{background:var(--strong);color:var(--paper)}
+.mbtn{display:none}
+@media(max-width:700px){
+.nav{overflow:visible;gap:6px}
+.nav a:not(.home):not(.cta){display:none}
+.nav a.cta{margin-left:0}
+.mbtn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--strong);font:500 14px "DM Sans",sans-serif;cursor:pointer}
+.mbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.mbtn:focus-visible{outline:3px solid var(--rose);outline-offset:2px}}
+dialog.mm{padding:0;border:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--blush);color:var(--strong)}
+dialog.mm::backdrop{background:transparent}
+dialog.mm[open]{animation:mmin .35s ease both}
+@keyframes mmin{from{opacity:0}}
+.mmin{min-height:100%;box-sizing:border-box;display:flex;flex-direction:column;padding:18px 24px 28px}
+.mmtop{display:flex;justify-content:space-between;align-items:center}
+.mmhome{display:grid;place-items:center;width:44px;height:44px}
+.mmhome svg{width:24px;height:24px;fill:var(--rose)}
+.mmx{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--strong);display:grid;place-items:center;cursor:pointer}
+.mmx svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.mml{list-style:none;margin:auto 0;padding:24px 0}
+.mml li{border-top:1px solid var(--line);animation:mmup .45s calc(var(--i)*45ms + 80ms) cubic-bezier(.2,.7,.2,1) both}
+.mml li:last-child{border-bottom:1px solid var(--line)}
+@keyframes mmup{from{opacity:0;transform:translateY(14px)}}
+.mml a{display:block;padding:10px 0;text-decoration:none;font:400 clamp(34px,10vw,44px)/1.1 "Cormorant Garamond",Georgia,serif;letter-spacing:.02em;color:var(--ink)}
+.mml a.on{font-style:italic;color:var(--rose)}
+.mml li:last-child a{color:var(--strong);font-style:italic}
+.mml a:focus-visible,.mmhome:focus-visible,.mmx:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.mmft{margin:0;font-size:13px;letter-spacing:.08em;color:var(--body)}
 /* collab redo */
 .wklead{font:italic 500 clamp(24px,2.4vw,32px)/1.25 "Cormorant Garamond",Georgia,serif;color:var(--rose);margin-top:-6px}
 .wkgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,2.4vw,30px);align-items:start}
@@ -669,6 +696,7 @@ video.lv{display:block;width:100%;object-fit:cover;background:var(--dash)}
 <p class="rerr" id="rErr" aria-live="polite"></p></div>
 <div id="rOut" hidden></div>
 </div></div>
+<dialog class="mm" id="mmenu" aria-label="Menu"><div class="mmin"><div class="mmtop"><a href="#top" class="mmhome" aria-label="Back to top"><svg aria-hidden="true"><use href="#flw"/></svg></a><button type="button" class="mmx" id="mClose" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><ul class="mml"><li style="--i:0"><a href="#about">about</a></li><li style="--i:1"><a href="#friends">friends</a></li><li style="--i:2"><a href="#album">album</a></li><li style="--i:3"><a href="#bowl">her bowl</a></li><li style="--i:4"><a href="#content">content</a></li><li style="--i:5"><a href="#stats">stats</a></li><li style="--i:6"><a href="#collab">collab</a></li><li style="--i:7"><a href="#contact">say hi</a></li></ul><p class="mmft">@eevee_poodle0105 · Singapore</p></div></dialog>
 <dialog class="sv" id="sv" aria-label="Eevee's highlights"><div class="svp"><div class="svbars" id="svbars"></div><div class="svhd"><img src="hero.jpg" alt=""><b>eevee_poodle0105</b><span id="svname"></span><button class="svx" type="button" id="svx" aria-label="Close highlights"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="svm" id="svm"></div><button class="svnav prev" type="button" aria-label="Previous"></button><button class="svnav next" type="button" aria-label="Next"></button><p class="svcap" id="svcap" aria-live="polite"></p></div></dialog>
 <dialog class="lbx" id="lbx" aria-label="Photo"><figure><img id="lbimg" src="" alt=""><figcaption id="lbcap"></figcaption></figure><button class="lx" type="button" id="lbclose" aria-label="Close photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button class="ln l" type="button" id="lbprev" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="ln r" type="button" id="lbnext" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></dialog>
 <script type="application/json" id="recData">{"s": "xQfvB3nVU8kuvMxc6uSddg==", "i": "e4zU4GjRazX0kSbW", "c": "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"}</script>
@@ -808,6 +836,14 @@ video.lv{display:block;width:100%;object-fit:cover;background:var(--dash)}
      const H=Math.max(P,Math.ceil(capBottom+28-target));strip.style.setProperty('--pnl',H+'px');strip.style.paddingBottom=Math.max(24,cur+target+H-sb)+'px'};
    addEventListener('resize',fitWall);addEventListener('load',fitWall);if(document.fonts)document.fonts.ready.then(fitWall);
    document.querySelectorAll('#album .tab').forEach(t=>t.addEventListener('click',()=>{requestAnimationFrame(fitWall);setTimeout(fitWall,560)}));fitWall()}
+
+  /* phone full-screen menu */
+  {const mm=document.getElementById('mmenu'),op=document.getElementById('mOpen');
+   if(mm&&op){op.addEventListener('click',()=>{const cur=document.querySelector('.nav a.on:not(.home)');mm.querySelectorAll('.mml a').forEach(a=>a.classList.toggle('on',!!cur&&a.getAttribute('href')===cur.getAttribute('href')));mm.showModal();document.documentElement.style.overflow='hidden'});
+    document.getElementById('mClose').addEventListener('click',()=>mm.close());
+    mm.addEventListener('close',()=>{document.documentElement.style.overflow='';op.focus({preventScroll:true})});
+    mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const t=document.querySelector(a.getAttribute('href'));mm.close();if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});history.replaceState(null,'',a.getAttribute('href'))}));
+    addEventListener('resize',()=>{if(innerWidth>700&&mm.open)mm.close()})}}
 </script>
 </body>
 </html>
