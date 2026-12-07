@@ -142,7 +142,7 @@ a{color:inherit}
 .wc{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
 .flip{display:block;align-self:stretch;width:100%;perspective:1400px;border:0;padding:0;background:none;cursor:pointer;font:inherit;color:inherit;text-align:center}
 .flip .inner{display:block;position:relative;width:100%;aspect-ratio:4/5.2;transition:transform .75s cubic-bezier(.3,.7,.2,1.1);transform-style:preserve-3d}
-.flip:hover .inner,.flip:focus-visible .inner,.flip.on .inner{transform:rotateY(180deg)}
+.flip.on .inner{transform:rotateY(180deg)}
 .flip:focus-visible{outline:none}
 .flip:focus-visible .back{outline:3px solid var(--rose);outline-offset:4px}
 .face{position:absolute;inset:0;display:block;backface-visibility:hidden;-webkit-backface-visibility:hidden}
@@ -162,7 +162,7 @@ a{color:inherit}
 <svg class="fl" data-sp="-0.2" data-rot="0.1" style="left:-60px;top:-50px;width:220px;height:220px;fill:var(--petal)"><use href="#flw"/></svg>
 <div class="wrap">
 <div class="head"><h2 class="title rv">Why choose me</h2><span class="pill rv">why eevee?</span></div>
-<p class="hint rv">hover or tap a photo to flip it</p>
+<p class="hint rv">tap a photo to flip it, tap again to flip back</p>
 <div class="why">
 <div class="wc rv"><button class="flip" type="button" aria-label="honest: Every product is used for real before it’s posted."><span class="inner"><img class="arch face" src="p1.jpg" alt="Eevee smiling with her tongue out in a blue harness"><span class="face back"><svg aria-hidden="true"><use href="#flw"/></svg><h3>honest</h3><p>Every product is used for real before it’s posted.</p></span></span></button><span class="pill sm">honest</span></div>
 <div class="wc rv"><button class="flip" type="button" aria-label="camera-ready: Tiny, fluffy and made for close&#8209;ups."><span class="inner"><img class="arch face" src="sit2.jpg" alt="Eevee sitting on a white floor, looking into the camera" style="object-position:50% 12%"><span class="face back"><svg aria-hidden="true"><use href="#flw"/></svg><h3>camera-ready</h3><p>Tiny, fluffy and made for close&#8209;ups.</p></span></span></button><span class="pill pink sm">camera-ready</span></div>
@@ -629,7 +629,7 @@ video.lv{display:block;width:100%;object-fit:cover;background:var(--dash)}
     rv.forEach(e=>{const r=e.getBoundingClientRect();if(r.top<innerHeight*.95){e.classList.add('on')}else io.observe(e)});
   }
 
-  document.querySelectorAll('.flip').forEach(f=>f.addEventListener('click',()=>f.classList.toggle('on')));
+  document.querySelectorAll('.flip').forEach(f=>{f.setAttribute('aria-pressed','false');f.addEventListener('click',()=>{const on=f.classList.toggle('on');f.setAttribute('aria-pressed',on)})});
   const cr=document.getElementById('cmpR'),cm=document.getElementById('cmp');cr.addEventListener('input',()=>cm.style.setProperty('--p',cr.value+'%'));
   const tbs=[...document.querySelectorAll('.tab')];
   const sel=t=>{tbs.forEach(b=>{const on=b===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);document.getElementById(b.getAttribute('aria-controls')).hidden=!on})};
