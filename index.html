@@ -337,6 +337,9 @@ linear-gradient(180deg,var(--wall) 0 76%,#C9B9A8 76% 77.2%,var(--wain) 77.2% 100
 .rb i{display:block;height:100%;border-radius:99px;background:var(--petal)}
 .rv2{text-align:right;font-weight:700;color:var(--strong);white-space:nowrap}
 .rlnote{margin-top:8px;font-size:14px}
+.vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px;align-items:stretch}.vgrid .reels{margin-top:0}.vgrid .rl{grid-template-columns:minmax(0,10em) minmax(0,1fr) 3.5em}
+@media(max-width:900px){.vgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.vgrid .rl{grid-template-columns:minmax(0,1fr) 3.5em}}
 @media(max-width:560px){.rl{grid-template-columns:minmax(0,1fr) 3.5em}.rb{grid-column:1/-1;grid-row:2}}
 .snote{margin-top:28px;max-width:70ch}
 .snote small{display:block;margin-top:10px;font:500 14px "DM Sans",sans-serif;letter-spacing:.06em;color:var(--sage)}
@@ -354,7 +357,7 @@ linear-gradient(180deg,var(--wall) 0 76%,#C9B9A8 76% 77.2%,var(--wain) 77.2% 100
 </div>
 <div class="feat rv"><div class="phone fphone"><video id="nvid" src="v-nibbles.mp4" poster="v-nibbles.jpg" muted loop playsinline preload="none" aria-label="Eevee's Nibbles Fresh collab reel"></video></div>
 <div class="ftxt"><span class="pill pink sm">featured collab</span><h3>Nibbles Fresh</h3><p>A gifted box of Daily Vitality duck: unboxed, taste-tested from the spoon, then licked clean. Posted as her own reel, no script.</p><p class="fnums"><b>369</b> plays<span>·</span><b>Dec 2026</b> gifted</p></div></div>
-<div class="reels card rv"><h3>Top reels</h3><div class="rl"><span class="rn">“The ball is 1/20th my size”</span><span class="rb"><i style="width:100.0%"></i></span><span class="rv2">1.5K</span></div><div class="rl"><span class="rn">First holiday haul</span><span class="rb"><i style="width:34.3%"></i></span><span class="rv2">514</span></div><div class="rl"><span class="rn">Nibbles unboxing</span><span class="rb"><i style="width:24.6%"></i></span><span class="rv2">369</span></div><p class="rlnote">plays, public counts</p></div>
+<div class="vgrid"><div class="reels card rv"><h3>Top reels</h3><div class="rl"><span class="rn">“The ball is 1/20th my size”</span><span class="rb"><i style="width:100.0%"></i></span><span class="rv2">1.5K</span></div><div class="rl"><span class="rn">First holiday haul</span><span class="rb"><i style="width:34.3%"></i></span><span class="rv2">514</span></div><div class="rl"><span class="rn">Nibbles unboxing</span><span class="rb"><i style="width:24.6%"></i></span><span class="rv2">369</span></div><p class="rlnote">plays, public counts</p></div><div class="reels card rv"><h3>Views by type</h3><div class="rl"><span class="rn">Stories</span><span class="rb"><i style="width:100%"></i></span><span class="rv2">8.2K</span></div><div class="rl"><span class="rn">Posts</span><span class="rb"><i style="width:50%"></i></span><span class="rv2">4.1K</span></div><div class="rl"><span class="rn">Reels</span><span class="rb"><i style="width:13.4%"></i></span><span class="rv2">1.1K</span></div><p class="rlnote">views, last 90 days · her stories get seen most</p></div></div>
 <p class="snote rv">Views up 100% on the previous 90 days. Figures from Instagram insights, 8 Sep to 6 Dec 2026.<small>Full insights shared with every brief</small></p>
 </div>
 </section>
