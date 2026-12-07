@@ -285,9 +285,61 @@ linear-gradient(180deg,var(--wall) 0 76%,#C9B9A8 76% 77.2%,var(--wain) 77.2% 100
 .tags{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:clamp(32px,4vw,52px)}
 .tags b{color:var(--strong);margin-right:4px}
 </style>
+<style>
+/* story highlights */
+.hlwrap{margin:-8px 0 clamp(28px,4vw,44px)}
+.hl{list-style:none;margin:0;padding:4px 2px 8px;display:flex;gap:clamp(14px,2.4vw,28px);overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}
+.hl::-webkit-scrollbar{display:none}
+.hl li{flex:none;scroll-snap-align:start}
+.hlb{display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;padding:0;cursor:pointer;font:500 13px "DM Sans",sans-serif;letter-spacing:.06em;color:var(--strong)}
+.hlr{display:block;flex:none;box-sizing:border-box;width:clamp(70px,9vw,92px);height:clamp(70px,9vw,92px);border-radius:50%;padding:3px;background:conic-gradient(from 210deg,var(--petal),var(--rose),var(--olive),var(--petal));transition:transform .25s ease}
+.hlr img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--paper);display:block}
+.hlb:hover .hlr{transform:scale(1.05)}
+.hlb:active .hlr{transform:scale(.95)}
+.hlb:focus-visible{outline:none}.hlb:focus-visible .hlr{outline:3px solid var(--rose);outline-offset:3px}
+.hlhint{margin-top:6px;font-size:13px;letter-spacing:.08em;color:var(--body)}
+dialog.sv,dialog.lbx{padding:0;border:0;background:transparent;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;overflow:hidden}
+dialog.sv::backdrop,dialog.lbx::backdrop{background:rgba(38,27,23,.86)}
+.svp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,100vw);height:min(100dvh,calc(min(440px,100vw) * 16 / 9));background:#2b211d;border-radius:20px;overflow:hidden;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
+@media(max-width:480px){.svp{border-radius:0;height:100dvh}}
+.svm{position:absolute;inset:0}
+.svm img,.svm video{width:100%;height:100%;object-fit:cover;display:block;animation:svin .35s ease both}
+@keyframes svin{from{opacity:.4;transform:scale(1.02)}}
+.svp::before,.svp::after{content:"";position:absolute;left:0;right:0;z-index:1;pointer-events:none}
+.svp::before{top:0;height:120px;background:linear-gradient(rgba(0,0,0,.45),transparent)}
+.svp::after{bottom:0;height:160px;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+.svbars{position:absolute;top:12px;left:12px;right:12px;z-index:3;display:flex;gap:4px}
+.svbars span{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.35);overflow:hidden}
+.svbars i{display:block;height:100%;background:#fff;transform-origin:left;transform:scaleX(0)}
+.svhd{position:absolute;top:24px;left:14px;right:8px;z-index:3;display:flex;align-items:center;gap:10px;font:600 14px "DM Sans",sans-serif;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.svhd img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:1.5px solid #fff}
+.svhd span{font-weight:400;opacity:.85}
+.svx,.lbx .lx{margin-left:auto;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center}
+.svx svg,.lbx svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.svx:focus-visible,.svnav:focus-visible,.lbx button:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+.svcap{position:absolute;left:20px;right:20px;bottom:28px;z-index:3;margin:0;font:italic 500 28px/1.15 "Cormorant Garamond",Georgia,serif;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.svnav{position:absolute;top:80px;bottom:90px;z-index:2;border:0;background:transparent;cursor:pointer;padding:0}
+.svnav.prev{left:0;width:35%}.svnav.next{right:0;width:65%}
+.lbx figure{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;display:flex;flex-direction:column;align-items:center;gap:14px;width:min(560px,92vw)}
+.lbx figure img{max-width:100%;max-height:78dvh;border-radius:14px;border:6px solid #FAF7F2;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.lbx figcaption{font:italic 500 26px "Cormorant Garamond",Georgia,serif;color:#FAF7F2}
+.lbx .lx{position:fixed;top:12px;right:12px}
+.lbx .ln{position:fixed;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.25);color:#fff;cursor:pointer;display:grid;place-items:center}
+.lbx .ln.l{left:12px}.lbx .ln.r{right:12px}
+/* album swing */
+@keyframes swing{0%{transform:rotate(0)}18%{transform:rotate(6deg)}38%{transform:rotate(-4.5deg)}58%{transform:rotate(2.6deg)}78%{transform:rotate(-1.2deg)}100%{transform:rotate(0)}}
+.pola.swing{animation:swing 1.2s cubic-bezier(.3,.6,.4,1)}
+.pola .frame{cursor:zoom-in}
+.pola .frame:focus-visible{outline:3px solid var(--rose);outline-offset:4px;border-radius:6px}
+/* stat bars grow */
+.reels .rb i{transform-origin:left;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.reels.on .rb i{transform:none}
+.reels .rl:nth-of-type(2) .rb i{transition-delay:.12s}.reels .rl:nth-of-type(3) .rb i{transition-delay:.24s}
+</style>
 <section class="band" id="content">
 <div class="wrap">
-<div class="head"><h2 class="title rv">What I make</h2><span class="pill pink rv">content for your brand</span></div>
+<div class="head"><h2 class="title rv">What we can do for you</h2><span class="pill pink rv">content for your brand</span></div>
+<div class="hlwrap rv"><ul class="hl"><li><button class="hlb" type="button" data-s="0" aria-label="Watch the mealtime highlight"><span class="hlr"><img src="bowlpic.jpg" alt="" loading="lazy"></span><span class="hln">mealtime</span></button></li><li><button class="hlb" type="button" data-s="1" aria-label="Watch the playtime highlight"><span class="hlr"><img src="v-play.jpg" alt="" loading="lazy"></span><span class="hln">playtime</span></button></li><li><button class="hlb" type="button" data-s="2" aria-label="Watch the grooming highlight"><span class="hlr"><img src="after.jpg" alt="" loading="lazy"></span><span class="hln">grooming</span></button></li><li><button class="hlb" type="button" data-s="3" aria-label="Watch the days out highlight"><span class="hlr"><img src="fest.jpg" alt="" loading="lazy"></span><span class="hln">days out</span></button></li><li><button class="hlb" type="button" data-s="4" aria-label="Watch the nibbles highlight"><span class="hlr"><img src="nibbles.jpg" alt="" loading="lazy"></span><span class="hln">nibbles</span></button></li><li><button class="hlb" type="button" data-s="5" aria-label="Watch the baby days highlight"><span class="hlr"><img src="baby-poster.jpg" alt="" loading="lazy"></span><span class="hln">baby days</span></button></li></ul><p class="hlhint">tap a circle to watch her highlights</p></div>
 <div class="ccards"><div class="cc rv"><video class="arch lv" src="v-cheese.mp4" poster="v-cheese.jpg" muted loop playsinline preload="none" aria-label="Eevee nibbling a cheese chew on the floor"></video><b>Food &amp; mealtime</b><span>Mealtimes, treats and first bites</span></div><div class="cc rv"><img class="arch" src="after.jpg" alt="Eevee freshly groomed"><b>Grooming &amp; care</b><span>Fluffy before-and-afters</span></div><div class="cc rv"><video class="arch lv" src="v-spoon.mp4" poster="v-spoon.jpg" muted loop playsinline preload="none" aria-label="Eevee taste-testing Nibbles Fresh from a spoon"></video><b>Unboxings</b><span>Real first reactions on camera</span></div><div class="cc rv"><video class="arch lv" src="v-pupcup.mp4" poster="v-pupcup.jpg" muted loop playsinline preload="none" aria-label="Eevee licking a pup cup in her stroller"></video><b>Everyday puppy life</b><span>Play, naps and growing up</span></div></div>
 <div class="routine"><div class="rhead"><h3 class="rv">Already in her routine</h3><span class="pill cream sm rv">self-bought · unsponsored</span></div><p class="rv rlead">Things we bought and use anyway. Brands get the same honest treatment, just with a tag.</p><div class="hgrid"><figure class="hc rv"><img src="h-frez.jpg" alt="Eevee sitting beside a pile of Frez freeze-dried treat packs" loading="lazy"><figcaption>Frez freeze-dried treats</figcaption></figure><figure class="hc rv"><img src="h-ruchun.jpg" alt="Eevee with boxes of 如纯 freeze-dried treats and Yee snacks" loading="lazy"><figcaption>如纯 &amp; Yee treats</figcaption></figure><figure class="hc rv"><img src="h-scruffi.jpg" alt="Eevee beside Scruffi Gentle Sanitizer bottles" loading="lazy"><figcaption>Scruffi Gentle Sanitizer</figcaption></figure><figure class="hc rv"><img src="h-jisulife.jpg" alt="Eevee beside a JisuLife stroller fan box" loading="lazy"><figcaption>JisuLife stroller fan</figcaption></figure></div></div>
 <div class="groom">
@@ -399,7 +451,7 @@ linear-gradient(180deg,var(--wall) 0 76%,#C9B9A8 76% 77.2%,var(--wain) 77.2% 100
 <div class="head"><h2 class="title rv">Ways to work together</h2><span class="pill rv">open to gifted collabs</span></div>
 <p class="wklead rv">Small page, real trust. Every collab starts with Eevee actually using it.</p>
 <div class="wkgrid">
-<div class="pw rv lead"><figure class="pc"><span class="pill pink sm start">start here</span><img src="nibbles.jpg" alt="Eevee beside her Nibbles Fresh delivery bag" loading="lazy"><figcaption><b>Gifted collabs</b><span>Send something she'll really use. If it fits her routine, it goes on her page.</span></figcaption></figure></div>
+<div class="pw rv lead"><figure class="pc"><span class="pill pink sm start">start here</span><img src="nibbles.jpg" alt="Eevee beside her Nibbles Fresh delivery bag" loading="lazy"><figcaption><b>Gifted collabs</b><span>Have something for puppies? We'd love to try it, and if it suits her, we'll share it honestly on her page.</span></figcaption></figure></div>
 <div class="pw rv "><figure class="pc"><video class=" lv" src="v-gobble.mp4" poster="v-gobble.jpg" muted loop playsinline preload="none" aria-label="Eevee gobbling her Nibbles Fresh dinner"></video><figcaption><b>Honest taste tests</b><span>Real first bites, plus a label check.</span></figcaption></figure></div><div class="pw rv "><figure class="pc"><img src="sit1.jpg" alt="Eevee sitting on a white floor, freshly groomed" loading="lazy" style="object-position:50% 28%"><figcaption><b>UGC for you</b><span>Photos and clips for your own page or ads.</span></figcaption></figure></div><div class="pw rv "><figure class="pc"><img src="balloon.jpg" alt="Eevee in a yellow bandana at a studio shoot"><figcaption><b>Giveaways</b><span>A small, warm way to meet her followers.</span></figcaption></figure></div><div class="pw rv "><figure class="pc"><img src="fest.jpg" alt="Eevee smiling on the grass at Singapore Dog Festival" style="object-position:50% 30%"><figcaption><b>Puppy meetups</b><span>Owner-led puppy socials in Singapore. Pictured: a day out at Singapore Dog Festival.</span></figcaption></figure></div>
 </div>
 <div class="trail">
@@ -616,6 +668,8 @@ video.lv{display:block;width:100%;object-fit:cover;background:var(--dash)}
 <p class="rerr" id="rErr" aria-live="polite"></p></div>
 <div id="rOut" hidden></div>
 </div></div>
+<dialog class="sv" id="sv" aria-label="Eevee's highlights"><div class="svp"><div class="svbars" id="svbars"></div><div class="svhd"><img src="hero.jpg" alt=""><b>eevee_poodle0105</b><span id="svname"></span><button class="svx" type="button" id="svx" aria-label="Close highlights"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="svm" id="svm"></div><button class="svnav prev" type="button" aria-label="Previous"></button><button class="svnav next" type="button" aria-label="Next"></button><p class="svcap" id="svcap" aria-live="polite"></p></div></dialog>
+<dialog class="lbx" id="lbx" aria-label="Photo"><figure><img id="lbimg" src="" alt=""><figcaption id="lbcap"></figcaption></figure><button class="lx" type="button" id="lbclose" aria-label="Close photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button class="ln l" type="button" id="lbprev" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="ln r" type="button" id="lbnext" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></dialog>
 <script type="application/json" id="recData">{"s": "xQfvB3nVU8kuvMxc6uSddg==", "i": "e4zU4GjRazX0kSbW", "c": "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"}</script>
 <script>
 {
@@ -685,6 +739,59 @@ video.lv{display:block;width:100%;object-fit:cover;background:var(--dash)}
   vb.addEventListener('click',()=>{v.paused?v.play().catch(()=>{}):v.pause()});
   v.addEventListener('play',vs);v.addEventListener('pause',vs);vs();
 }
+
+  /* story highlights */
+  {const S=[
+   {n:'mealtime',i:[['i','bowlpic.jpg','Dinner is served'],['v','v-cheese.mp4','Cheese chew, taken seriously'],['i','treat.jpg','Treat time']]},
+   {n:'playtime',i:[['v','v-play.mp4','Toy time'],['i','ball.jpg','Her ball, her rules'],['i','b1.jpg','Bunny, guarded'],['v','v-chew.mp4','A chew, held just right']]},
+   {n:'grooming',i:[['i','before.jpg','Before: full fluff'],['i','after.jpg','After: round little teddy'],['i','sit1.jpg','Freshly groomed']]},
+   {n:'days out',i:[['i','fest.jpg','Singapore Dog Festival'],['v','v-pupcup.mp4','Pup cup in the stroller'],['i','carrier.jpg','Riding in her carrier'],['i','p4.jpg','Harness on, ready to go']]},
+   {n:'nibbles',i:[['i','nibbles.jpg','The Nibbles Fresh delivery'],['v','v-spoon.mp4','First taste, from the spoon'],['v','v-nibbles.mp4','Unboxing day'],['v','v-gobble.mp4','Bowl licked clean']]},
+   {n:'baby days',i:[['v','baby.mp4','Baby Eevee, about 4 months'],['i','b2.jpg','Tiny and fluffy'],['i','b3.jpg','Nap time']]}];
+   const dlg=document.getElementById('sv'),bars=document.getElementById('svbars'),med=document.getElementById('svm'),cap=document.getElementById('svcap'),nm=document.getElementById('svname');
+   let si=0,ii=0,dur=5000,el=0,last=0,raf=0,paused=false,vid=null,opener=null;
+   const setBars=()=>{bars.innerHTML=S[si].i.map(()=>'<span><i></i></span>').join('');nm.textContent=S[si].n};
+   const fill=()=>{[...bars.children].forEach((b,k)=>b.firstChild.style.transform='scaleX('+(k<ii?1:k>ii?0:Math.min(el/dur,1))+')')};
+   const loop=t=>{if(!paused){el+=last?t-last:0}last=t;fill();if(el>=dur){next();return}raf=requestAnimationFrame(loop)};
+   const show=k=>{cancelAnimationFrame(raf);ii=k;el=0;last=0;const [t,src,c]=S[si].i[ii];med.innerHTML='';vid=null;cap.textContent=c;
+     if(t==='v'){vid=document.createElement('video');Object.assign(vid,{src,muted:true,playsInline:true,autoplay:true,loop:false,preload:'auto'});vid.setAttribute('playsinline','');vid.setAttribute('aria-label',c);dur=6000;vid.addEventListener('loadedmetadata',()=>{if(isFinite(vid.duration))dur=Math.min(vid.duration,15)*1000});med.appendChild(vid);vid.play().catch(()=>{})}
+     else{const im=new Image();im.src=src;im.alt=c;dur=5000;med.appendChild(im)}
+     const nx=S[si].i[ii+1];if(nx&&nx[0]==='i')new Image().src=nx[1];
+     raf=requestAnimationFrame(loop)};
+   const openS=(s,k=0)=>{si=s;setBars();show(k)};
+   const close=()=>{if(dlg.open)dlg.close()};
+   const next=()=>{if(ii<S[si].i.length-1)show(ii+1);else if(si<S.length-1)openS(si+1);else close()};
+   const prev=()=>{if(ii>0)show(ii-1);else if(si>0)openS(si-1);else show(0)};
+   const pause=p=>{paused=p;if(vid){p?vid.pause():vid.play().catch(()=>{})}};
+   document.querySelectorAll('.hlb').forEach(b=>b.addEventListener('click',()=>{opener=b;dlg.showModal();document.documentElement.style.overflow='hidden';openS(+b.dataset.s)}));
+   dlg.addEventListener('close',()=>{cancelAnimationFrame(raf);med.innerHTML='';vid=null;paused=false;document.documentElement.style.overflow='';if(opener)opener.focus()});
+   document.getElementById('svx').addEventListener('click',close);
+   let down=0,y0=0,held=false,ht=0;
+   dlg.querySelectorAll('.svnav').forEach(b=>{
+     b.addEventListener('pointerdown',e=>{down=Date.now();y0=e.clientY;held=false;ht=setTimeout(()=>{held=true;pause(true)},220)});
+     b.addEventListener('pointerup',e=>{clearTimeout(ht);if(held)pause(false);if(e.clientY-y0>90){close()}});
+     b.addEventListener('pointercancel',()=>{clearTimeout(ht);if(held)pause(false)});
+     b.addEventListener('click',e=>{if(held){held=false;return}b.classList.contains('prev')?prev():next()})});
+   dlg.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();next()}else if(e.key==='ArrowLeft'){e.preventDefault();prev()}});
+   dlg.addEventListener('click',e=>{if(e.target===dlg)close()});
+  }
+
+  /* album: swing in, tap to swing and open */
+  {const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;const lb=document.getElementById('lbx'),li=document.getElementById('lbimg'),lc=document.getElementById('lbcap');let row=[],k=0,opener=null;
+   const swing=p=>{if(reduce)return;p.classList.remove('swing');void p.offsetWidth;p.classList.add('swing')};
+   document.querySelectorAll('.pola').forEach(p=>p.addEventListener('animationend',e=>{if(e.animationName==='swing')p.classList.remove('swing')}));
+   const setLb=()=>{const p=row[k],im=p.querySelector('.frame img');li.src=im.src;li.alt=im.alt;lc.textContent=p.querySelector('.cap')?p.querySelector('.cap').textContent:''};
+   document.querySelectorAll('.pola .frame').forEach(f=>{const p=f.closest('.pola'),im=f.querySelector('img');f.tabIndex=0;f.setAttribute('role','button');f.setAttribute('aria-label','Open photo: '+(im?im.alt:''));
+     const go=()=>{swing(p);opener=f;row=[...p.parentElement.querySelectorAll('.pola')];k=row.indexOf(p);setTimeout(()=>{setLb();lb.showModal();document.documentElement.style.overflow='hidden'},reduce?0:420)};
+     f.addEventListener('click',go);f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+   const step=d=>{k=(k+d+row.length)%row.length;setLb()};
+   document.getElementById('lbprev').addEventListener('click',()=>step(-1));document.getElementById('lbnext').addEventListener('click',()=>step(1));
+   document.getElementById('lbclose').addEventListener('click',()=>lb.close());
+   lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+   lb.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);else if(e.key==='ArrowLeft')step(-1)});
+   lb.addEventListener('close',()=>{document.documentElement.style.overflow='';if(opener)opener.focus()});
+   if(!reduce&&'IntersectionObserver' in window){const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const p=e.target,d=[...p.parentElement.children].indexOf(p)*140;setTimeout(()=>swing(p),d);so.unobserve(p)}}),{threshold:.5});document.querySelectorAll('.pola').forEach(p=>so.observe(p))}
+  }
 </script>
 </body>
 </html>
