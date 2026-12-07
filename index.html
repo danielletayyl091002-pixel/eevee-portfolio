@@ -560,7 +560,7 @@ footer{align-items:center}
 @media(max-width:860px){.frgrid .fr img{aspect-ratio:auto}}
 @media(max-width:480px){.frgrid .fr img{aspect-ratio:1/1.1}}/* album wall v4: Danielle's reference wallpaper + panels */
 .strip{background:radial-gradient(70% 50% at 50% 0%,rgba(255,253,250,.7),transparent 70%),url(wallpaper2.jpg) 0 0/680px 340px repeat,#FAF7F2;padding-bottom:calc(clamp(56px,7vw,100px) + 160px)}
-.strip::before{content:"";position:absolute;left:0;right:0;bottom:0;height:190px;pointer-events:none;
+.strip::before{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--pnl,190px);pointer-events:none;
 background:
 linear-gradient(180deg,#D6D1C9 0,#FBF9F6 2px,#F1EDE7 8px,#DCD6CD 13px,#CAC3B9 15px,rgba(90,80,70,.14) 15px,transparent 26px) top/100% 26px no-repeat,
 linear-gradient(0deg,#D3CDC4 0,#E9E5DF 14px,#CBC4BA 15px,transparent 16px) bottom/100% 16px no-repeat,
@@ -796,6 +796,18 @@ video.lv{display:block;width:100%;object-fit:cover;background:var(--dash)}
    lb.addEventListener('close',()=>{document.documentElement.style.overflow='';if(opener)opener.focus()});
    if(!reduce&&'IntersectionObserver' in window){const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const p=e.target,d=[...p.parentElement.children].indexOf(p)*140;setTimeout(()=>swing(p),d);so.unobserve(p)}}),{threshold:.5});document.querySelectorAll('.pola').forEach(p=>so.observe(p))}
   }
+
+  /* album: panel rail sits at the lower quarter of the frames */
+  {const strip=document.getElementById('album');
+   const fitWall=()=>{const row=strip&&strip.querySelector('.wallrow:not([hidden])');if(!row)return;
+     const P=190,cur=parseFloat(getComputedStyle(strip).paddingBottom)||0,sb=strip.getBoundingClientRect().bottom;
+     const fs=[...row.querySelectorAll('.pola')].map(p=>({f:p.querySelector('.frame').getBoundingClientRect(),c:(p.querySelector('.cap')||p).getBoundingClientRect()}));
+     if(!fs.length)return;const maxTop=Math.max(...fs.map(o=>o.f.top)),last=fs.filter(o=>o.f.top>maxTop-150);
+     const target=last.reduce((a,o)=>a+o.f.top+o.f.height*.75,0)/last.length;
+     const capBottom=Math.max(...last.map(o=>o.c.bottom));
+     const H=Math.max(P,Math.ceil(capBottom+28-target));strip.style.setProperty('--pnl',H+'px');strip.style.paddingBottom=Math.max(24,cur+target+H-sb)+'px'};
+   addEventListener('resize',fitWall);addEventListener('load',fitWall);if(document.fonts)document.fonts.ready.then(fitWall);
+   document.querySelectorAll('#album .tab').forEach(t=>t.addEventListener('click',()=>{requestAnimationFrame(fitWall);setTimeout(fitWall,560)}));fitWall()}
 </script>
 </body>
 </html>
