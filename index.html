@@ -206,6 +206,9 @@ linear-gradient(180deg,var(--wall) 0 76%,#C9B9A8 76% 77.2%,var(--wain) 77.2% 100
 
 <style>
 #bowl{background:var(--blush)}
+#bowl::before{content:"";position:absolute;inset:0;background:url(prot-pattern.svg) 0 0/720px 520px repeat;opacity:.24;pointer-events:none}
+#bowl>.wrap{position:relative;z-index:1}
+@media(max-width:600px){#bowl::before{background-size:540px 390px}}
 .bowl{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,.75fr);gap:clamp(20px,3vw,36px);align-items:center}
 @media(max-width:1100px){.bowl{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.bpic{grid-column:1/-1}}
 .menu{background-image:radial-gradient(var(--dash) 1.2px,transparent 1.8px);background-size:18px 18px}
@@ -231,7 +234,7 @@ linear-gradient(180deg,var(--wall) 0 76%,#C9B9A8 76% 77.2%,var(--wain) 77.2% 100
 <section class="band" id="bowl">
 <svg class="fl" data-sp="0.18" data-rot="-0.1" style="right:-50px;bottom:-40px;width:240px;height:240px;fill:var(--petal)"><use href="#flw"/></svg>
 <div class="wrap">
-<div class="head"><h2 class="title rv">What's in her bowl</h2><span class="pill rv">twice a day</span></div>
+<div class="head"><h2 class="title rv">What's in her bowl</h2><span class="rv" style="display:flex;flex-wrap:wrap;gap:8px"><span class="pill">twice a day</span><span class="pill pink">30 proteins tried</span></span></div>
 <div class="bowl">
 <div class="card menu rv"><h3>Eevee's kitchen</h3>
 <div class="dish"><span class="logo" style="background:#fff"><img src="orijen.png" alt="Orijen logo"></span><div><b>Orijen Puppy</b><span>Complete puppy kibble, the base of every meal</span></div><span class="pill sm">base</span></div>
