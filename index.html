@@ -82,7 +82,11 @@ a{color:inherit}
 @keyframes pop{from{opacity:0;transform:scale(.7) rotate(-6deg)}}
 .hold{position:relative;justify-self:center;width:min(100%,420px)}
 .hold::before{content:"";position:absolute;inset:-28px -28px 0;border-radius:999px 999px 0 0;background:var(--mint);border:1px solid var(--line);border-bottom:none}
-.hold img{position:relative;width:100%;aspect-ratio:4/5.4;animation:rise 1s .3s both}
+.hold img{position:relative;width:100%;aspect-ratio:4/5.4;animation:archin 1.25s .25s cubic-bezier(.2,.7,.2,1) both}
+@keyframes archin{from{clip-path:inset(100% 0 0 0);transform:scale(1.08)}to{clip-path:inset(0);transform:none}}
+.hold::before{animation:fadein .9s .1s both}@keyframes fadein{from{opacity:0}}
+.cover .kick{animation:fadeup .8s .05s both}.cover .cid{animation:fadeup .8s .55s both}.cover .cbtns{animation:fadeup .8s .75s both}
+@keyframes fadeup{from{opacity:0;transform:translateY(14px)}}
 @keyframes rise{from{opacity:0;transform:translateY(80px)}}
 .tagme{position:absolute;left:-30px;bottom:40px;transform:rotate(-6deg);animation:pop .7s 1.2s both}
 .marq{background:var(--petal);color:var(--pilltx);overflow:hidden;padding:14px 0;border-block:2.5px solid var(--line)}
@@ -833,11 +837,14 @@ dialog.mm[open]{animation:mmin .35s ease both}
      const nx=S[si].i[ii+1];if(nx&&nx[0]==='i')new Image().src=nx[1];
      raf=requestAnimationFrame(loop)};
    const openS=(s,k=0)=>{si=s;setBars();show(k)};
-   const close=()=>{if(dlg.open)dlg.close()};
+   const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,svp=dlg.querySelector('.svp');
+   const zoom=(fr,out)=>{const r=svp.getBoundingClientRect(),dx=fr.left+fr.width/2-(r.left+r.width/2),dy=fr.top+fr.height/2-(r.top+r.height/2),sx=fr.width/r.width,sy=fr.height/r.height,rad=getComputedStyle(svp).borderRadius;const k=[{transform:`translate(-50%,-50%) translate(${dx}px,${dy}px) scale(${sx},${sy})`,borderRadius:'50%',opacity:.4},{transform:'translate(-50%,-50%)',borderRadius:rad,opacity:1}];try{dlg.animate([{opacity:0},{opacity:1}].map(x=>x),{duration:out?280:380,pseudoElement:'::backdrop',direction:out?'reverse':'normal',fill:'forwards'})}catch(e){}return svp.animate(out?k.reverse():k,{duration:out?300:420,easing:'cubic-bezier(.2,.8,.2,1)'})};
+   const close=()=>{if(!dlg.open)return;const b=opener&&opener.querySelector('.hlr');if(RM||!b){dlg.close();return}zoom(b.getBoundingClientRect(),true).onfinish=()=>{dlg.close()}};
+   dlg.addEventListener('cancel',e=>{e.preventDefault();close()});
    const next=()=>{if(ii<S[si].i.length-1)show(ii+1);else if(si<S.length-1)openS(si+1);else close()};
    const prev=()=>{if(ii>0)show(ii-1);else if(si>0)openS(si-1);else show(0)};
    const pause=p=>{paused=p;if(vid){p?vid.pause():vid.play().catch(()=>{})}};
-   document.querySelectorAll('.hlb').forEach(b=>b.addEventListener('click',()=>{opener=b;dlg.showModal();document.documentElement.style.overflow='hidden';openS(+b.dataset.s)}));
+   document.querySelectorAll('.hlb').forEach(b=>b.addEventListener('click',()=>{opener=b;dlg.showModal();document.documentElement.style.overflow='hidden';openS(+b.dataset.s);if(!RM)zoom(b.querySelector('.hlr').getBoundingClientRect(),false)}));
    dlg.addEventListener('close',()=>{cancelAnimationFrame(raf);med.innerHTML='';vid=null;paused=false;document.documentElement.style.overflow='';if(opener)opener.focus()});
    document.getElementById('svx').addEventListener('click',close);
    let down=0,y0=0,held=false,ht=0;
@@ -856,12 +863,16 @@ dialog.mm[open]{animation:mmin .35s ease both}
    document.querySelectorAll('.pola').forEach(p=>p.addEventListener('animationend',e=>{if(e.animationName==='swing')p.classList.remove('swing')}));
    const setLb=()=>{const p=row[k],im=p.querySelector('.frame img');li.src=im.src;li.alt=im.alt;lc.textContent=p.querySelector('.cap')?p.querySelector('.cap').textContent:''};
    document.querySelectorAll('.pola .frame').forEach(f=>{const p=f.closest('.pola'),im=f.querySelector('img');f.tabIndex=0;f.setAttribute('role','button');f.setAttribute('aria-label','Open photo: '+(im?im.alt:''));
-     const go=()=>{swing(p);opener=f;row=[...p.parentElement.querySelectorAll('.pola')];k=row.indexOf(p);setTimeout(()=>{setLb();lb.showModal();document.documentElement.style.overflow='hidden'},reduce?0:420)};
+     const go=()=>{swing(p);opener=f;row=[...p.parentElement.querySelectorAll('.pola')];k=row.indexOf(p);setTimeout(()=>{setLb();lb.showModal();document.documentElement.style.overflow='hidden';if(!reduce){const go=()=>lzoom(f.getBoundingClientRect(),false);li.complete?go():li.addEventListener('load',go,{once:true})}},reduce?0:420)};
      f.addEventListener('click',go);f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+   const fig=lb.querySelector('figure'),RM2=matchMedia('(prefers-reduced-motion: reduce)').matches;
+   const lzoom=(fr,out)=>{const r=fig.getBoundingClientRect(),dx=fr.left+fr.width/2-(r.left+r.width/2),dy=fr.top+fr.height/2-(r.top+r.height/2),s=Math.min(fr.width/r.width,fr.height/r.height);const kf=[{transform:`translate(-50%,-50%) translate(${dx}px,${dy}px) scale(${s})`,opacity:.3},{transform:'translate(-50%,-50%)',opacity:1}];return fig.animate(out?kf.reverse():kf,{duration:out?280:420,easing:'cubic-bezier(.2,.8,.2,1)'})};
+   const lclose=()=>{if(!lb.open)return;const f=row[k]&&row[k].querySelector('.frame');if(RM2||!f){lb.close();return}lzoom(f.getBoundingClientRect(),true).onfinish=()=>lb.close()};
+   lb.addEventListener('cancel',e=>{e.preventDefault();lclose()});
    const step=d=>{k=(k+d+row.length)%row.length;setLb()};
    document.getElementById('lbprev').addEventListener('click',()=>step(-1));document.getElementById('lbnext').addEventListener('click',()=>step(1));
-   document.getElementById('lbclose').addEventListener('click',()=>lb.close());
-   lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+   document.getElementById('lbclose').addEventListener('click',lclose);
+   lb.addEventListener('click',e=>{if(e.target===lb)lclose()});
    lb.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);else if(e.key==='ArrowLeft')step(-1)});
    lb.addEventListener('close',()=>{document.documentElement.style.overflow='';if(opener)opener.focus()});
    if(!reduce&&'IntersectionObserver' in window){const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const p=e.target,d=[...p.parentElement.children].indexOf(p)*140;setTimeout(()=>swing(p),d);so.unobserve(p)}}),{threshold:.5});document.querySelectorAll('.pola').forEach(p=>so.observe(p))}
