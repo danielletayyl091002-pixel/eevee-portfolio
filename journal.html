@@ -95,7 +95,7 @@ body.times::after{content:"";position:absolute;inset:0;pointer-events:none;backg
 .art:focus-visible,.lead:focus-visible,.ad:focus-visible{outline:3px solid #A07468;outline-offset:4px}
 .colophon{margin-top:30px;border-top:3px double #2B2421;padding-top:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font:700 11.5px "DM Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase}
 .colophon a{color:#2B2421}
-@media(max-width:860px){.mast{grid-template-columns:1fr}.mbox{display:none}.lead{grid-template-columns:minmax(0,1fr)}.lcol{columns:1}.ads{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}.art,.cols .art:nth-child(n){border-left:0;padding:16px 0;border-top:1px solid #9A8E80}}
+@media(max-width:860px){.mast{grid-template-columns:1fr 1fr;gap:10px}.mtitle{grid-column:1/-1;order:-1}.mbox{font-size:13px;padding:6px 8px}.lead{grid-template-columns:minmax(0,1fr)}.lcol{columns:1}.ads{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}.art,.cols .art:nth-child(n){border-left:0;padding:16px 0;border-top:1px solid #9A8E80}}
 </style><link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap" rel="stylesheet">
 </head>
 <body class="times">
