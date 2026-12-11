@@ -54,6 +54,12 @@ a{color:inherit}
 .no-js .rv{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
 </style>
+<style id="ldrcss">
+#ldr{position:fixed;inset:0;z-index:100;background:#ECE4DB;display:grid;place-content:center;justify-items:center;gap:4px;animation:ldrout .4s ease 1.85s forwards;cursor:pointer}
+#ldr img{width:min(72vw,440px);height:auto;display:block}
+#ldr p{margin:0;font:italic 500 clamp(30px,4vw,40px)/1 "Cormorant Garamond",Georgia,serif;color:#806A5E;letter-spacing:.02em;opacity:0;animation:ldrin .5s ease 1.2s forwards}
+@keyframes ldrin{to{opacity:1}}@keyframes ldrout{to{opacity:0;visibility:hidden}}
+</style>
 <style id="pawcss">
 /* paw scroll trail (replaces the native scrollbar) */
 html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
@@ -74,6 +80,8 @@ input[type=text],input[type=email],textarea{cursor:text}}
 </style>
 </head>
 <body class="no-js">
+<div id="ldr" aria-hidden="true"><img src="sketch-draw.svg" alt="" width="1005" height="696"><p>eevee</p></div>
+<script>(()=>{const l=document.getElementById('ldr');try{if(sessionStorage.getItem('eeveeSeen')||matchMedia('(prefers-reduced-motion: reduce)').matches){l.remove();return}sessionStorage.setItem('eeveeSeen','1')}catch(e){}l.addEventListener('click',()=>l.remove());l.addEventListener('animationend',e=>{if(e.animationName==='ldrout')l.remove()})})()</script>
 <div class="ptrail" aria-hidden="true"><span class="pl"></span><span class="pf"></span></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="flw" viewBox="190 190 820 820"><ellipse cx="478" cy="362" rx="97" ry="142" transform="rotate(9 478 362)"/><ellipse cx="722" cy="362" rx="97" ry="142" transform="rotate(-9 722 362)"/><ellipse cx="310" cy="570" rx="97" ry="142" transform="rotate(17 310 570)"/><ellipse cx="890" cy="570" rx="97" ry="142" transform="rotate(-17 890 570)"/><path d="M600 543C520 543 470 640 400 720C360 765 320 790 320 860C320 930 390 965 460 945C520 928 560 905 600 905C640 905 680 928 740 945C810 965 880 930 880 860C880 790 840 765 800 720C730 640 680 543 600 543Z"/></symbol>
