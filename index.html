@@ -54,6 +54,12 @@ a{color:inherit}
 .no-js .rv{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
 </style>
+<style id="fadecss">
+.band{isolation:isolate}
+.bfade{position:absolute;left:0;right:0;height:clamp(56px,8vw,120px);pointer-events:none;z-index:-1}
+.bfade.b{bottom:0;background:linear-gradient(to bottom,transparent,var(--c))}
+.bfade.t{top:0;background:linear-gradient(to top,transparent,var(--c))}
+</style>
 <style id="bgtex">
 html body section#about{background:linear-gradient(color-mix(in srgb,var(--blush) 68%,transparent),color-mix(in srgb,var(--blush) 68%,transparent)),url(bg-about.webp) 0 0/520px repeat,var(--blush)}
 html body section#growing{background:linear-gradient(color-mix(in srgb,var(--mint) 62%,transparent),color-mix(in srgb,var(--mint) 62%,transparent)),url(bg-growing.webp) center/cover no-repeat,var(--mint)}
@@ -1036,6 +1042,13 @@ dialog.mm[open]{animation:mmin .35s ease both}
     tr.addEventListener('pointermove',e=>{if(drag)go(e)});
     const end=()=>{drag=false;tr.classList.remove('drag')};
     tr.addEventListener('pointerup',end);tr.addEventListener('pointercancel',end)}}
+
+  /* soft fades between sections so bands blend instead of stacking like cards */
+  {const bs=[...document.querySelectorAll('section.band')];
+   bs.forEach((a,i)=>{const n=bs[i+1];if(!n||a.nextElementSibling!==n)return;
+     const c=getComputedStyle(n).backgroundColor;if(!c||c==='rgba(0, 0, 0, 0)')return;
+     const f1=document.createElement('div');f1.className='bfade b';f1.style.setProperty('--c',c);f1.setAttribute('aria-hidden','true');a.appendChild(f1);
+     const f2=document.createElement('div');f2.className='bfade t';f2.style.setProperty('--c',c);f2.setAttribute('aria-hidden','true');n.insertBefore(f2,n.firstChild)})}
 </script>
 </body>
 </html>
