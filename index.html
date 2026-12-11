@@ -143,7 +143,7 @@ input[type=text],input[type=email],textarea{cursor:text}}
 @media(max-width:760px){.cover{grid-template-columns:minmax(0,1fr)}.hold{width:min(78%,320px);margin-top:20px}.tagme{left:-14px}}
 </style>
 <header class="band" id="top">
-<svg class="fl" data-sp="-0.25" data-rot="0.08" style="left:-90px;top:-110px;width:clamp(180px,20vw,280px);height:clamp(180px,20vw,280px);fill:var(--petal);opacity:.4"><use href="#flw"/></svg>
+<svg class="fl" data-sp="-0.25" data-rot="0.08" style="left:-90px;top:80px;width:clamp(180px,20vw,280px);height:clamp(180px,20vw,280px);fill:var(--petal);opacity:.4"><use href="#flw"/></svg>
 <div class="wrap cover">
 <div class="cstack">
 <p class="kick">Pet creator media kit</p>
@@ -508,7 +508,7 @@ footer{background:var(--line);color:var(--pilltx);padding:22px max(5vw,16px);dis
 <style>/* section order v2: alternate band colours */
 #growing{background:var(--mint)}#content{background:var(--mint)}#stats{background:var(--butter)}</style>
 <section class="band" id="about">
-<svg class="fl dsk" data-sp="0.1" data-rot="0.1" style="right:3%;bottom:10px;width:80px;height:80px;fill:none;stroke:var(--line);stroke-width:30"><use href="#flw"/></svg>
+<svg class="fl dsk" data-sp="0.1" data-rot="0.1" style="right:3%;bottom:70px;width:80px;height:80px;fill:none;stroke:var(--line);stroke-width:30"><use href="#flw"/></svg>
 <div class="wrap">
 <div class="head"><h2 class="title rv">About me</h2><span class="pill pink rv">tiny, fluffy, very loved</span></div>
 <div class="about">
@@ -526,7 +526,7 @@ footer{background:var(--line);color:var(--pilltx);padding:22px max(5vw,16px);dis
 </div>
 </section>
 <section class="band" id="growing">
-<svg class="fl dsk" data-sp="-0.15" data-rot="0.12" style="right:5%;top:50px;width:90px;height:90px;fill:var(--petal)"><use href="#flw"/></svg>
+<svg class="fl dsk" data-sp="-0.15" data-rot="0.12" style="right:5%;top:80px;width:90px;height:90px;fill:var(--petal)"><use href="#flw"/></svg>
 <div class="wrap">
 <div class="head"><h2 class="title rv">Growing up</h2><span class="pill rv">a story still being written</span></div>
 <div class="grow">
@@ -537,7 +537,7 @@ footer{background:var(--line);color:var(--pilltx);padding:22px max(5vw,16px);dis
 </div>
 </section>
 <section class="band" id="bowl">
-<svg class="fl" data-sp="0.18" data-rot="-0.1" style="right:-50px;bottom:-40px;width:240px;height:240px;fill:var(--petal)"><use href="#flw"/></svg>
+<svg class="fl" data-sp="0.18" data-rot="-0.1" style="right:-50px;bottom:80px;width:240px;height:240px;fill:var(--petal)"><use href="#flw"/></svg>
 <div class="wrap">
 <div class="head"><h2 class="title rv">What's in her bowl</h2><span class="rv" style="display:flex;flex-wrap:wrap;gap:8px"><span class="pill">twice a day</span><span class="pill pink">30 proteins tried</span></span></div>
 <div class="bowl">
@@ -579,7 +579,7 @@ footer{background:var(--line);color:var(--pilltx);padding:22px max(5vw,16px);dis
 </div>
 </section>
 <section class="band" id="why">
-<svg class="fl" data-sp="-0.2" data-rot="0.1" style="left:-60px;top:-50px;width:220px;height:220px;fill:var(--petal)"><use href="#flw"/></svg>
+<svg class="fl" data-sp="-0.2" data-rot="0.1" style="left:-60px;top:80px;width:220px;height:220px;fill:var(--petal)"><use href="#flw"/></svg>
 <div class="wrap">
 <div class="head"><h2 class="title rv">Why choose me</h2><span class="pill rv">why eevee?</span></div>
 <p class="hint rv">tap a photo to flip it, tap again to flip back</p>
@@ -605,7 +605,7 @@ footer{background:var(--line);color:var(--pilltx);padding:22px max(5vw,16px);dis
 </div>
 </section>
 <section class="band" id="stats">
-<svg class="fl" data-sp="0.22" data-rot="0.1" style="right:-40px;top:-40px;width:220px;height:220px;fill:var(--petal)"><use href="#flw"/></svg>
+<svg class="fl" data-sp="0.22" data-rot="0.1" style="right:-40px;top:80px;width:220px;height:220px;fill:var(--petal)"><use href="#flw"/></svg>
 <div class="wrap">
 <div class="head"><h2 class="title rv">Social media stats</h2><span class="pill pink rv">instagram · dec 2026</span></div>
 <div class="nums">
@@ -901,7 +901,7 @@ dialog.mm[open]{animation:mmin .35s ease both}
     let cur=0;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<innerHeight*.35)cur=i});
     links.forEach((a,i)=>a.classList.toggle('on',i===cur));
     if(cur!==window.__navCur){window.__navCur=cur;const nv=links[cur]&&links[cur].parentElement;if(nv&&nv.scrollWidth>nv.clientWidth){const l=links[cur];nv.scrollTo({left:l.offsetLeft-nv.clientWidth/2+l.offsetWidth/2,behavior:reduce?'auto':'smooth'})}}
-    if(!reduce&&innerWidth>700)pars.forEach(el=>{const r=el.getBoundingClientRect(),c=r.top+r.height/2-innerHeight/2,sp=+el.dataset.sp,rot=+(el.dataset.rot||0);el.style.transform='translateY('+(c*sp).toFixed(1)+'px)'+(rot?' rotate('+(y*rot).toFixed(1)+'deg)':'')});
+    if(!reduce&&innerWidth>700)pars.forEach(el=>{const r=el.getBoundingClientRect(),c=r.top+r.height/2-innerHeight/2,sp=+el.dataset.sp,rot=+(el.dataset.rot||0);el.style.transform='translateY('+Math.max(-50,Math.min(50,c*sp)).toFixed(1)+'px)'+(rot?' rotate('+(y*rot).toFixed(1)+'deg)':'')});
   };
   let q=false;const onS=()=>{if(!q){q=true;requestAnimationFrame(()=>{q=false;tick()})}};
   addEventListener('scroll',onS,{passive:true});
