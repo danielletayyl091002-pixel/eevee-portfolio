@@ -1518,6 +1518,18 @@ html body #stats::before,html body #friends::before{height:clamp(120px,12.5vw,17
 @media(max-width:1000px){.dash{grid-template-areas:"s s""t n""h h""p p";grid-template-rows:none}.dash[data-t=work]{grid-template-areas:"s s""t n""g g";grid-template-rows:none}}
 @media(max-width:760px){.dash{grid-template-areas:"s s""t t""h h""n n""p p"}.dash[data-t=work]{grid-template-areas:"s s""t t""g g"}.dash[data-t=work] .new{display:none}.dash #gets{padding:20px 12px 18px;scroll-margin-top:160px}.dash #gets>:is(h3,.note1){margin-inline:8px}.dash .do{gap:10px}}
 @media(max-width:359px){.dash #gets{padding-inline:9px}.dash #gets>h3{font-size:24px}.dash .do{gap:8px}.dash .do b{font-size:25px}.dash .do .wide b{font-size:40px}.dash .do .npr b{font-size:14px}.dash .do li:not(.wide) button{padding-inline:10px}.swt button{font-size:15px;padding:0 4px}}
+/* Say hi: one tall card, flowers along the bottom */
+#contact{display:flex;justify-content:center;align-items:center;min-height:0;padding:clamp(44px,5vw,72px) var(--gut);background:#EBCFC5}#contact::before{content:none}
+#contact .ctbox{box-sizing:border-box;width:min(100%,430px);max-width:none;min-height:clamp(690px,190vw,800px);padding:46px 34px 0;border:0;border-radius:26px;background:#FCF6E9;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 18px 44px rgba(116,64,52,.2);overflow:hidden;isolation:isolate}
+#contact .ctbox::before{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;aspect-ratio:941/1672;background:url(say-hi-flowers.webp) center bottom/100% auto no-repeat;-webkit-mask:linear-gradient(transparent,#000 14%);mask:linear-gradient(transparent,#000 14%)}
+#contact .title{margin:0;font-size:clamp(46px,12.6vw,56px);line-height:1;white-space:nowrap}#contact .lead{max-width:29ch;margin:14px 0 0;font-size:17px;line-height:1.5;color:#5F4A40}
+#contact .ctbtns{flex-direction:column;align-items:stretch;gap:12px;width:min(100%,300px);margin-top:26px}
+#contact .ctbtns .btn{position:relative;box-sizing:border-box;width:100%;min-height:58px;padding:0 20px;border:0;border-radius:999px;background:#85524A;color:#FFF9F4;font:600 16px/1 "DM Sans",sans-serif;letter-spacing:.01em;box-shadow:0 8px 18px rgba(116,64,52,.24)}
+#contact .ctbtns .btn::after{content:"";position:absolute;inset:5px;border:1px solid rgba(255,239,229,.55);border-radius:999px;pointer-events:none}
+#contact .ctbtns .btn.eq{background:#FFFCF6;color:#7A4539;border:0;box-shadow:0 6px 16px rgba(116,64,52,.14)}#contact .ctbtns .btn.eq::after{border-color:#C99A8B}
+#contact .ctbtns .btn:hover{transform:translateY(-2px);background:#6E4039;color:#FFF9F4}#contact .ctbtns .btn.eq:hover{background:#F6E3DA;color:#7A4539}
+@media(max-width:379px){#contact .ctbox{padding-inline:20px}#contact .title{font-size:42px}#contact .lead{font-size:16px}#contact .ctbtns .btn{font-size:15px;padding:0 14px}}
+@media(prefers-reduced-motion:reduce){#contact .ctbtns .btn:hover{transform:none}}
 </style>
 </head>
 <body class="no-js">
@@ -1678,13 +1690,9 @@ html body #stats::before,html body #friends::before{height:clamp(120px,12.5vw,17
 
 <section class="band" id="contact">
 <div class="ctbox">
-<img class="ctsk rv" src="sketch.webp" alt="Pencil sketch of Eevee smiling with her tongue out" width="640" height="569" loading="lazy">
-<p class="kick rv">Brands &amp; pet parents</p>
 <h2 class="title rv">Say hi to Eevee</h2>
-<p class="lead rv">A brand with something for her bowl, or a pup looking for a playmate? DM or send an enquiry, and Danielle will get back to you.</p>
-
+<p class="lead rv">Brands and pet parents, send a DM or an enquiry. Danielle will get back to you.</p>
 <div class="ctbtns rv"><a class="btn" href="https://ig.me/m/eevee_poodle0105" target="_blank" rel="noopener">Message Eevee on Instagram</a><button type="button" class="btn eq" id="enqo" aria-haspopup="dialog">Send an enquiry</button></div>
-<p class="script rv" style="margin-top:22px;font-size:clamp(26px,2.6vw,34px)">thank you for stopping by</p>
 </div>
 </section>
 <dialog class="enq" id="enq" aria-labelledby="enqh"><button type="button" class="cx" id="enqx" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="enqh">Send an enquiry</h2><p>It goes to contact@eeveepoodle.com. You can also <a href="https://ig.me/m/eevee_poodle0105" target="_blank" rel="noopener">message her on Instagram</a>.</p>
