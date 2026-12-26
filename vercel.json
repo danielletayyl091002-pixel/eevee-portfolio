@@ -1,6 +1,11 @@
 {
   "redirects": [
     {
+      "source": "/posters",
+      "destination": "/posters.html",
+      "permanent": true
+    },
+    {
       "source": "/journal",
       "destination": "/journal.html",
       "permanent": true
