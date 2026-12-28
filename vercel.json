@@ -18,7 +18,7 @@
   ],
   "headers": [
     {
-      "source": "/(.*)\\.(webp|jpg|jpeg|png|svg|mp4|woff2|pdf)",
+      "source": "/(.*)\\.(avif|webp|jpg|jpeg|png|svg|mp4|woff2|pdf)",
       "headers": [
         {
           "key": "Cache-Control",

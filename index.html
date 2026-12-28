@@ -1586,6 +1586,7 @@ addEventListener('DOMContentLoaded',()=>{const st=H.state;let s=null;if(again)tr
  if(s){A('details').forEach((d,i)=>{if(s.d[i]!=null)d.open=!!s.d[i]});const bs=A(PICK),h=A(ROW);bs.forEach((b,i)=>{if(s.p[i]&&b.getAttribute('aria-pressed')!=='true')b.click()});if(self.keep&&s.k!=null)keep.set(s.k);
   const go=()=>{h.forEach((r,i)=>{if(s.r[i])r.scrollTo({left:s.r[i],behavior:'instant'})});scrollTo({top:s.y,behavior:'instant'})};let mv=false;['wheel','touchstart','keydown','pointerdown'].forEach(n=>addEventListener(n,()=>mv=true,{once:true,passive:true,capture:true}));go();requestAnimationFrame(go);addEventListener('load',()=>{if(!mv)go();setTimeout(()=>{if(!mv&&!up())go()},200)})}
  if(st&&st.dl){const b=st.q&&A(st.q)[st.o];if(s&&/^(gx|nrm|nsd)$/.test(st.dl)&&(b||st.dl==='nsd')){st.dl==='nsd'&&self.keep?keep.open():b.click()}else H.replaceState(null,'')}})}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script><script defer fetchpriority="low" src="/_vercel/insights/script.js"></script>
 </head>
 <body class="no-js">
 <a class="skip" href="#main">Skip to content</a>
