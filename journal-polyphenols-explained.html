@@ -106,7 +106,12 @@ img.hero,.pics img,.more .cards .jc img{mix-blend-mode:multiply;filter:sepia(.1)
 .quick,.inpost,.end{border:4px double var(--k);border-radius:0;background:rgba(255,253,247,.36)}
 .quick,.inpost{padding:16px 20px 18px}.inpost{margin-bottom:30px;font-size:16px}
 .quick b,.inpost b:first-child{display:block;margin:0 0 10px;padding-bottom:9px;border-bottom:1px solid var(--k);text-align:center;font:700 12px/1.3 var(--san);letter-spacing:.18em;text-transform:uppercase;color:var(--k)}
-.quick p{margin:0;font:18px/1.52 var(--bd)}.inpost ul{margin:0}
+.quick p{margin:0;font:18px/1.52 var(--bd)}
+@font-face{font-family:"News Box";font-style:italic;src:url("news-box.woff2") format("woff2");font-display:swap}
+.quick,.inpost{overflow:hidden}.quick b,.inpost b:first-child{margin:-16px -20px 14px;padding:10px 12px 9px;border:0;background:var(--k);color:#F6EBDD;font:400 24px/1 var(--hd);letter-spacing:.06em}
+.quick p,.inpost ul{font:italic 20.5px/1.46 "News Box","Eevee Serif",Georgia,serif}.inpost li{text-wrap:balance}
+/* old newspaper drawings beside the words */
+.engr{float:right;width:min(42%,230px);height:auto;margin:2px 0 12px 22px}.engr.l{float:left;margin:2px 24px 12px 0}.body h2,.pull,.faq,.src,.end{clear:both}.inpost ul{margin:0}
 .col{max-width:700px}
 /* section heads with a double rule on each side */
 .faq h2,.src h2,.more h2,.cat>h2{display:flex;align-items:center;justify-content:center;gap:16px;margin:0 0 16px;text-align:center;font:400 clamp(26px,3.2vw,38px)/1 var(--hd);text-transform:uppercase;color:#1F1A18}
@@ -212,11 +217,11 @@ dialog.mm{padding:0;border:0;margin:0;width:100vw;height:100dvh;max-width:none;m
 <div class="col"><div class="inpost"><b>In this post</b><ul><li>What are they?</li><li>Where are they found?</li><li>Why do people talk about them?</li><li>When can they be bad?</li><li>Who should be careful?</li><li>How to enjoy them sensibly</li><li>About the matcha in the photos</li></ul></div>
 <div class="body"><h2>What are they?</h2>
 <p>Polyphenols are natural compounds made by plants. More than 8,000 have been identified, and they're grouped into flavonoids (like the catechins in tea and the anthocyanins that colour berries) and non-flavonoids (like phenolic acids, lignans and stilbenes) (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7833401" target="_blank" rel="noopener">Di Lorenzo and colleagues</a>).</p>
-<h2>Where are they found?</h2>
+<h2>Where are they found?</h2><img class="engr" src="eng-tealeaf.webp" alt="A sprig of tea leaves" width="268" height="262" loading="lazy">
 <p>The biggest sources are fruit and drinks like juice, wine, tea, coffee and hot chocolate, with smaller amounts in vegetables, legumes and grains. A typical diet has about 1 g a day (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8392236" target="_blank" rel="noopener">Pharmacological review, 2021</a>). In green tea, most of the polyphenols are catechins, and the main one is EGCG (<a href="https://www.efsa.europa.eu/en/press/news/180418" target="_blank" rel="noopener">EFSA</a>).</p>
 <blockquote class="pull">The matcha is for the humans.</blockquote><p class="cta1">Like this? Eevee posts her everyday life on <a href="https://www.instagram.com/eevee_poodle0105/" target="_blank" rel="noopener">Instagram @eevee_poodle0105</a>.</p><h2>Why do people talk about them?</h2>
 <p>They're often called antioxidants and linked to heart and general health. But how much good they do depends on how much you eat and how much your body actually absorbs, and the most common polyphenols in food aren't always the best absorbed (<a href="https://pubmed.ncbi.nlm.nih.gov/15113710/" target="_blank" rel="noopener">Manach and colleagues</a>). Absorption is low overall, partly because of the food they come in and how the gut and liver process them (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7833401" target="_blank" rel="noopener">Di Lorenzo and colleagues</a>). So "high in antioxidants" on a label doesn't tell you much on its own.</p>
-<h2>When can they be bad?</h2>
+<h2>When can they be bad?</h2><img class="engr l" src="eng-teapot.webp" alt="A teapot and a cup of tea" width="306" height="250" loading="lazy">
 <p>For people, the food form is generally fine. EFSA found green tea drinks generally safe, but supplements giving 800 mg or more of EGCG a day may harm the liver (<a href="https://www.efsa.europa.eu/en/press/news/180418" target="_blank" rel="noopener">EFSA</a>). Supplements are more likely to be taken on an empty stomach in one big dose, which is different from sipping tea with food.</p>
 <h2>Who should be careful?</h2>
 <p><b>Dogs.</b> The polyphenols aren't usually the problem. What comes with them is.</p>

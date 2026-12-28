@@ -106,7 +106,10 @@ img.hero,.pics img,.more .cards .jc img{mix-blend-mode:multiply;filter:sepia(.1)
 .quick,.inpost,.end{border:4px double var(--k);border-radius:0;background:rgba(255,253,247,.36)}
 .quick,.inpost{padding:16px 20px 18px}.inpost{margin-bottom:30px;font-size:16px}
 .quick b,.inpost b:first-child{display:block;margin:0 0 10px;padding-bottom:9px;border-bottom:1px solid var(--k);text-align:center;font:700 12px/1.3 var(--san);letter-spacing:.18em;text-transform:uppercase;color:var(--k)}
-.quick p{margin:0;font:18px/1.52 var(--bd)}.inpost ul{margin:0}
+.quick p{margin:0;font:18px/1.52 var(--bd)}
+@font-face{font-family:"News Box";font-style:italic;src:url("news-box.woff2") format("woff2");font-display:swap}
+.quick,.inpost{overflow:hidden}.quick b,.inpost b:first-child{margin:-16px -20px 14px;padding:10px 12px 9px;border:0;background:var(--k);color:#F6EBDD;font:400 24px/1 var(--hd);letter-spacing:.06em}
+.quick p,.inpost ul{font:italic 20.5px/1.46 "News Box","Eevee Serif",Georgia,serif}.inpost li{text-wrap:balance}.inpost ul{margin:0}
 .col{max-width:700px}
 /* section heads with a double rule on each side */
 .faq h2,.src h2,.more h2,.cat>h2{display:flex;align-items:center;justify-content:center;gap:16px;margin:0 0 16px;text-align:center;font:400 clamp(26px,3.2vw,38px)/1 var(--hd);text-transform:uppercase;color:#1F1A18}
