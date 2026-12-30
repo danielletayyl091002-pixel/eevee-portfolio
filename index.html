@@ -2075,7 +2075,7 @@ if(location.hash==='#gets'){set('work');document.getElementById('gets').scrollIn
 <script>(()=>{const $=i=>document.getElementById(i),B=$('newsreel'),v=$('nrvd'),s=$('nrs'),u=$('nru'),g=$('nrgo'),p=$('nrpi'),lb=$('nrl'),d=$('nrm'),R=document.documentElement,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let full=false,seen=false,was=false;
 const say=t=>{lb.textContent=t;g.textContent=t;s.setAttribute('aria-label',t==='Pause'?'Pause the reel':t+': the Breaking News reel')};
 const quiet=()=>{if(!full&&seen&&!calm&&!d.open)v.play().catch(()=>{});else if(!full)v.pause()};
-const go=()=>{was=seen;const q=v.getBoundingClientRect();if(q.top<70||q.bottom>innerHeight)v.scrollIntoView({block:'center',behavior:calm?'auto':'smooth'});if(!full){full=true;v.loop=false;v.src='news-reel.mp4';v.muted=false;v.volume=1;u.setAttribute('aria-pressed','false');u.setAttribute('aria-label','Sound off')}B.classList.add('plg');v.play().catch(()=>{B.classList.add('pz');say('Play with sound')})};
+const go=()=>{was=seen;const q=v.getBoundingClientRect();if(q.top<70||q.bottom>innerHeight)v.scrollIntoView({block:'center',behavior:calm?'auto':'smooth'});if(!full){full=true;v.loop=false;v.src='news-reel2.mp4';v.muted=false;v.volume=1;u.setAttribute('aria-pressed','false');u.setAttribute('aria-label','Sound off')}B.classList.add('plg');v.play().catch(()=>{B.classList.add('pz');say('Play with sound')})};
 const tap=()=>{full&&!v.paused?v.pause():go()};
 s.addEventListener('click',tap);g.addEventListener('click',tap);
 u.addEventListener('click',()=>{v.muted=!v.muted;u.setAttribute('aria-pressed',v.muted);u.setAttribute('aria-label',v.muted?'Sound on':'Sound off')});
