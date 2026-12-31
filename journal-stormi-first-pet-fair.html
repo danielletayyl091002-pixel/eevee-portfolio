@@ -23,7 +23,7 @@
 <style>
 html{-webkit-tap-highlight-color:transparent}
 
-:root{color-scheme:light;--butter:#F3ECE4;--blush:#EEDFD9;--mint:#E7E6D9;--paper:#FCF9F5;--ink:#937970;--body:#6B5E57;--rose:#A07468;--petal:#C4A69B;--sage:#62614A;--line:#CFC2B7;--pilltx:#4E3C33;--strong:#685A53;--title:#806A5E}
+:root{color-scheme:light;--butter:#F3ECE4;--blush:#EEDFD9;--mint:#E7E6D9;--paper:#FCF9F5;--ink:#937970;--body:#6B5E57;--rose:#94434E;--petal:#C4A69B;--sage:#62614A;--line:#CFC2B7;--pilltx:#4E3C33;--strong:#685A53;--title:#76474A}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--butter);color:var(--body);font:17px/1.75 "News Body",Georgia,serif;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p{margin:0}img{display:block;max-width:100%}a{color:inherit}
@@ -165,13 +165,13 @@ a,button,summary,label,.flip,.tab,.hlb,.svnav,.vb,.svx,.mbtn,.jc,[role=button]{c
 /* paw prints that follow the cursor and fade */
 .pawt{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:60}.pawt i{position:absolute;left:-9px;top:-9px;width:18px;height:18px;opacity:0;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22190%20190%20820%20820%22%3E%3Cg%20fill%3D%22%23A8705F%22%3E%3Cellipse%20cx%3D%22478%22%20cy%3D%22362%22%20rx%3D%2297%22%20ry%3D%22142%22%20transform%3D%22rotate%289%20478%20362%29%22/%3E%3Cellipse%20cx%3D%22722%22%20cy%3D%22362%22%20rx%3D%2297%22%20ry%3D%22142%22%20transform%3D%22rotate%28-9%20722%20362%29%22/%3E%3Cellipse%20cx%3D%22310%22%20cy%3D%22570%22%20rx%3D%2297%22%20ry%3D%22142%22%20transform%3D%22rotate%2817%20310%20570%29%22/%3E%3Cellipse%20cx%3D%22890%22%20cy%3D%22570%22%20rx%3D%2297%22%20ry%3D%22142%22%20transform%3D%22rotate%28-17%20890%20570%29%22/%3E%3Cpath%20d%3D%22M600%20543C520%20543%20470%20640%20400%20720C360%20765%20320%20790%20320%20860C320%20930%20390%20965%20460%20945C520%20928%20560%20905%20600%20905C640%20905%20680%20928%20740%20945C810%20965%20880%20930%20880%20860C880%20790%20840%20765%20800%20720C730%20640%20680%20543%20600%20543Z%22/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}@media print{.pawt{display:none}}
 /* the same menu as the main page */
-.nav,dialog.mm{--paper:#FCF9F5;--line:#CFC2B7;--strong:#685A53;--petal:#C4A69B;--pilltx:#4E3C33;--rose:#A07468;--body:#6B5E57;--ink:#937970}
+.nav,dialog.mm{--paper:#FCF9F5;--line:#CFC2B7;--strong:#685A53;--petal:#C4A69B;--pilltx:#4E3C33;--rose:#94434E;--body:#6B5E57;--ink:#937970}
 .nav{position:fixed;top:12px;left:0;right:0;margin-inline:auto;width:max-content;max-width:calc(100% - 24px);z-index:20;display:flex;align-items:center;gap:2px;padding:6px;border-radius:999px;background:rgba(252,249,245,.94);border:1px solid var(--line);backdrop-filter:blur(8px)}
 .nav a{flex:none;display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:10px 14px;border-radius:999px;font:500 14px "News Label","News Body",Georgia,serif;color:var(--strong);text-decoration:none}.nav a.on{background:var(--petal);color:var(--pilltx)}
 .nav a.home{display:grid;place-items:center;width:44px;height:44px;padding:0}.nav a.home svg{width:20px;height:20px;fill:var(--petal)}
-.nav a.cta{background:#85524A;color:#FFF9F4;margin-left:6px}.nav a.cta:hover{background:#6E4039}
+.nav a.cta{background:#7A2230;color:#FFF9F4;margin-left:6px}.nav a.cta:hover{background:#5C1A25}
 .mbtn{display:none;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--strong);font:500 14px "News Label","News Body",Georgia,serif;cursor:pointer}
-:is(.nav a,.mbtn,.mml a,.mmhome,.mmx):focus-visible{outline:3px solid #A07468;outline-offset:2px}
+:is(.nav a,.mbtn,.mml a,.mmhome,.mmx):focus-visible{outline:3px solid #94434E;outline-offset:2px}
 @media(max-width:1100px){.nav a:not(.home){padding-inline:11px}}
 @media(max-width:950px){.nav{gap:6px}.nav a:not(.home):not(.cta){display:none}.nav a.cta{margin-left:0;padding-inline:14px}.mbtn{display:inline-flex}}
 dialog.mm{padding:0;border:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#FBF6EE;color:var(--strong)}dialog.mm::backdrop{background:none}dialog.mm[open]{animation:mmin .35s ease both}@keyframes mmin{from{opacity:0}}
