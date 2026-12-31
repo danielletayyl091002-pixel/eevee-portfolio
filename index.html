@@ -1841,7 +1841,7 @@ k.addEventListener('click',function(){off=!off;k.textContent=off?'Play':'Pause';
 <div class="wrap">
 <div class="head"><h2 class="title rv">Growing up</h2><span class="pill rv">born 1 May 2026</span></div>
 <div class="grow">
-<div class="now big rv"><img loading="lazy" class="arch" src="eevee-7m.webp" width="860" height="1055" alt="Eevee now, sitting up with the tip of her tongue out"><p class="script gcap">now · <span id="age">7 months</span></p></div>
+<div class="now big rv"><img loading="lazy" class="arch" src="eevee-7m.webp" width="860" height="1055" alt="Eevee now, sitting up with the tip of her tongue out"><p class="script gcap">now · <span id="age">8 months</span></p></div>
 <div class="now snap rv"><div class="phone"><video disablepictureinpicture controlslist="nodownload noplaybackrate" id="vid" src="baby.mp4" data-poster="baby-poster.jpg" muted loop playsinline preload="none" aria-label="Baby Eevee at about 4 months chewing a pink toy bone"></video><span class="pill pink sm">4 months</span><button class="vb" id="vb" type="button" aria-label="Pause video"><svg class="i-pause" viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="4" width="3.4" height="12" rx="1"/><rect x="11.6" y="4" width="3.4" height="12" rx="1"/></svg><svg class="i-play" viewBox="0 0 20 20" aria-hidden="true"><path d="M6.5 4.2v11.6c0 .7.8 1.1 1.4.7l8.4-5.8c.5-.4.5-1.1 0-1.4L7.9 3.5c-.6-.4-1.4 0-1.4.7z"/></svg></button></div><p class="script gcap">then, 4 months</p></div>
 <div class="txt card rv"><p style="font-size:19px">Then: 4 months old and chewing her pink bone. Now: still chewing.</p></div>
 </div>
@@ -1980,7 +1980,7 @@ k.addEventListener('click',function(){off=!off;k.textContent=off?'Play':'Pause';
   addEventListener('load',tick);
   tick();
 
-  const born=new Date(2026,4,1),now=new Date();let m=(now.getFullYear()-born.getFullYear())*12+(now.getMonth()-born.getMonth());if(now.getDate()<born.getDate())m--;
+  const born=new Date(2026,4,1),now=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Singapore'}));let m=(now.getFullYear()-born.getFullYear())*12+(now.getMonth()-born.getMonth());if(now.getDate()<born.getDate())m--;
   if(m>=0)document.getElementById('age').textContent=m<24?m+(m===1?' month':' months'):Math.floor(m/12)+' years';
 
   const v=document.getElementById('vid'),vb=document.getElementById('vb');
