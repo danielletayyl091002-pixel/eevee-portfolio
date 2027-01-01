@@ -6,6 +6,11 @@
       "permanent": true
     },
     {
+      "source": "/party-invite",
+      "destination": "/party-invite.html",
+      "permanent": true
+    },
+    {
       "source": "/journal",
       "destination": "/journal.html",
       "permanent": true
