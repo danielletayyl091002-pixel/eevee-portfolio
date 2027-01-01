@@ -7,8 +7,13 @@
     },
     {
       "source": "/party-invite",
-      "destination": "/party-invite.html",
-      "permanent": true
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/party-invite.html",
+      "destination": "/",
+      "permanent": false
     },
     {
       "source": "/journal",
